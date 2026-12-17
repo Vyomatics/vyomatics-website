@@ -39,6 +39,9 @@ nav a.cta:hover{background:var(--red)}
 
 .hero{background:var(--black);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(40px,6vw,80px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:.75}}
 .hero p.lede{font-size:clamp(18px,1.5vw,20px);color:#C8C6C4;max-width:52ch;margin:26px 0 0}
 .hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
@@ -137,7 +140,7 @@ footer{background:var(--black);color:#7D7A79;font-size:14px;border-top:1px solid
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer.band{padding-block:26px}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trail{animation:none;stroke-dasharray:none;opacity:0}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stars i{animation:none}.trail{animation:none;stroke-dasharray:none;opacity:0}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -158,6 +161,7 @@ footer.band{padding-block:26px}
 
 <main id="top">
 <section class="band hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
   <div class="glow" style="background:var(--red);left:-200px;top:-180px"></div>
   <div class="glow" style="background:var(--blue);right:-220px;bottom:-200px"></div>
   <div class="wrap">
@@ -174,14 +178,34 @@ footer.band{padding-block:26px}
         <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ED174C" stop-opacity=".15"/><stop offset="1" stop-color="#ED174C"/></linearGradient>
         <linearGradient id="gb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C95D0" stop-opacity=".15"/><stop offset="1" stop-color="#4C95D0"/></linearGradient>
       </defs>
-      <ellipse cx="260" cy="250" rx="236" ry="92" fill="none" stroke="#5A5858" stroke-width="1.2" transform="rotate(-18 260 250)"/>
-      <ellipse cx="260" cy="250" rx="180" ry="66" fill="none" stroke="#2E2B2B" stroke-width="1" transform="rotate(-18 260 250)"/>
+      <g transform="rotate(-18 260 250)">
+        <path id="orb1" d="M24 250a236 92 0 1 0 472 0a236 92 0 1 0 -472 0" fill="none" stroke="#5A5858" stroke-width="1.2"/>
+        <path id="orb2" d="M80 250a180 66 0 1 1 360 0a180 66 0 1 1 -360 0" fill="none" stroke="#3A3636" stroke-width="1"/>
+      </g>
       <path d="M30 40 C90 60 150 120 196 220 C220 272 240 340 260 410" fill="none" stroke="url(#gr)" stroke-width="3" stroke-linecap="round"/>
       <path d="M490 40 C430 60 370 120 324 220 C300 272 280 340 260 410" fill="none" stroke="url(#gb)" stroke-width="3" stroke-linecap="round"/>
       <path d="M80 30 C130 60 180 130 214 230 C232 284 248 350 260 410" fill="none" stroke="#ED174C" stroke-opacity=".28" stroke-width="1.2"/>
       <path d="M440 30 C390 60 340 130 306 230 C288 284 272 350 260 410" fill="none" stroke="#4C95D0" stroke-opacity=".28" stroke-width="1.2"/>
       <path class="trail" d="M30 40 C90 60 150 120 196 220 C220 272 240 340 260 410" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
       <path class="trail b" d="M490 40 C430 60 370 120 324 220 C300 272 280 340 260 410" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <g transform="rotate(-18 260 250)">
+        <g class="sat">
+          <g transform="scale(1.7)">
+          <rect x="-4" y="-3.5" width="8" height="7" rx="1" fill="#7E7B7A"/>
+          <rect x="-15" y="-2.5" width="9" height="5" fill="#555252"/><rect x="6" y="-2.5" width="9" height="5" fill="#555252"/>
+          <path d="M-6 0h2M4 0h2" stroke="#5A5858" stroke-width="1"/>
+          </g>
+          <animateMotion dur="26s" repeatCount="indefinite" rotate="auto"><mpath href="#orb1"/></animateMotion>
+        </g>
+        <g class="sat">
+          <g transform="scale(1.7)">
+          <rect x="-3.5" y="-3" width="7" height="6" rx="1" fill="#706D6C"/>
+          <rect x="-12" y="-2" width="7" height="4" fill="#4A4747"/><rect x="5" y="-2" width="7" height="4" fill="#4A4747"/>
+          <path d="M-5 0h1.5M3.5 0h1.5" stroke="#5A5858" stroke-width="1"/>
+          </g>
+          <animateMotion dur="17s" begin="-6s" repeatCount="indefinite" rotate="auto"><mpath href="#orb2"/></animateMotion>
+        </g>
+      </g>
       <circle cx="260" cy="410" r="6" fill="#fff"/>
       <circle cx="260" cy="410" r="16" fill="none" stroke="#fff" stroke-opacity=".35"/>
       <g fill="#5A5858"><circle cx="196" cy="220" r="3.5"/><circle cx="324" cy="220" r="3.5"/><circle cx="30" cy="40" r="3.5"/><circle cx="490" cy="40" r="3.5"/></g>
@@ -331,7 +355,10 @@ const flow=[
  ['Delivery and transfer','Hand-over of models, software libraries and documentation, with a technical walkthrough.']
 ];
 document.getElementById('flow').innerHTML=flow.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+{let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;
+document.getElementById('stars').innerHTML=Array.from({length:90},()=>{const z=r()<.15?2:1;return `<i style="left:${(r()*100).toFixed(2)}%;top:${(r()*100).toFixed(2)}%;width:${z}px;height:${z}px;animation-duration:${(3+r()*4).toFixed(1)}s;animation-delay:-${(r()*7).toFixed(1)}s"></i>`}).join('')}
 document.getElementById('yr').textContent=new Date().getFullYear();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('svg').forEach(g=>g.pauseAnimations&&g.pauseAnimations());
 const KEY='1ba0c155-6a6c-4999-b8e7-6b9124bd9b1b'; // Web3Forms access key (public by design)
 const f=document.getElementById('cf'),st=document.getElementById('f-status'),bt=document.getElementById('f-send');
 f.addEventListener('submit',async e=>{
