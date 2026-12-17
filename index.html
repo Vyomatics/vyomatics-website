@@ -123,6 +123,8 @@ nav a.cta:hover{background:var(--red)}
 #cf select option{color:#141414}
 #cf input:focus,#cf select:focus,#cf textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(76,149,208,.25)}
 #cf .hp{display:none}
+#cf label.us{display:flex;align-items:center;gap:10px;font-size:15px;color:#D6D3D2}
+#cf label.us input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--red);flex:none}
 #cf .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}
 #cf button{border:0;cursor:pointer;font-family:inherit}
 #cf button[disabled]{opacity:.6;cursor:wait}
@@ -298,11 +300,12 @@ footer.band{padding-block:26px}
     <div>
       <h2>Contact</h2>
       <p>To discuss a project, please complete the form with a brief description of the aircraft, its mission and the technical objectives. Vyomatics will respond with a proposed scope and work plan.</p>
+      <p>Vyomatics provides services only to organizations based in the United States.</p>
     </div>
     <form id="cf" novalidate>
       <div class="two">
         <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
-        <label for="f-org">Organization<input id="f-org" name="organization" autocomplete="organization"></label>
+        <label for="f-org">Organization<input id="f-org" name="organization" autocomplete="organization" required></label>
       </div>
       <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
       <label for="f-topic">Area of interest<select id="f-topic" name="topic">
@@ -316,6 +319,7 @@ footer.band{padding-block:26px}
         <option>Other</option>
       </select></label>
       <label for="f-msg">Project description<textarea id="f-msg" name="message" rows="5" required placeholder="Aircraft type, mission and technical objectives"></textarea></label>
+      <label class="us" for="f-us"><input type="checkbox" id="f-us" name="us_based" value="Yes" required> My organization is based in the United States.</label>
       <input type="checkbox" name="botcheck" id="f-bot" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
       <div class="send"><button type="submit" class="btn red" id="f-send">Send inquiry <span aria-hidden="true">&rarr;</span></button><p id="f-status" role="status"></p></div>
     </form>
@@ -383,7 +387,7 @@ const KEY='1ba0c155-6a6c-4999-b8e7-6b9124bd9b1b'; // Web3Forms access key (publi
 const f=document.getElementById('cf'),st=document.getElementById('f-status'),bt=document.getElementById('f-send');
 f.addEventListener('submit',async e=>{
  e.preventDefault();st.className='';
- if(!f.checkValidity()){st.className='err';st.textContent='Please enter your name, a valid email and a project description.';f.reportValidity();return}
+ if(!f.checkValidity()){st.className='err';st.textContent='Please enter your name, organization, a valid email and a project description, and confirm your organization is based in the United States.';f.reportValidity();return}
  if(!KEY){st.className='err';st.textContent='The form is not connected yet.';return}
  const d=Object.fromEntries(new FormData(f));
  d.access_key=KEY;d.subject='Vyomatics inquiry: '+d.topic;d.from_name='vyomatics.com';d.replyto=d.email;
