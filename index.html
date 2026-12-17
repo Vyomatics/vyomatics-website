@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyomatics</title>
+<meta name="claude:search" content="Single-page website for Vyomatics LLC, an engineering consultancy for flight dynamics, flight control, guidance and simulation of unmanned aircraft. A near-black hero with red and blue flight trajectories sweeping into a V around a grey orbit ellipse, then engineering capabilities, custom UAS design and build, spacecraft guidance navigation and control, industries served, the engagement process and a contact form, in the red, blue, black and grey of the Vyomatics logo.">
+<meta name="description" content="Vyomatics LLC: flight dynamics modeling, flight control design, guidance and simulation for multirotor and fixed-wing UAS, delivered as fixed-price work packages in MATLAB/Simulink, Python, Rust or C++.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#ED174C;--blue:#4C95D0;--black:#0B0909;--grey:#5A5858;--ink:#141414;--soft:#F4F4F3;--rule:#E4E3E1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.2vw,64px);font-weight:300;line-height:1.05}
+h1 b{font-weight:600}
+h2{font-size:clamp(30px,3.4vw,44px);font-weight:300;line-height:1.1}
+h3{font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+p{margin:0 0 16px}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,20px)}
+.wrap{max-width:1200px;margin:0 auto}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px max(5vw,20px);max-width:calc(1200px + 10vw)}
+.brand img{height:46px;width:auto}
+nav{display:flex;align-items:center;gap:clamp(16px,3vw,34px)}
+nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--grey);padding:10px 0;transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav a.cta{color:#fff;background:var(--black);padding:10px 18px;border-radius:999px}
+nav a.cta:hover{background:var(--red)}
+@media(max-width:900px){nav a:not(.cta){display:none}}
+
+.hero{background:var(--black);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative}
+.hero p.lede{font-size:clamp(18px,1.5vw,20px);color:#C8C6C4;max-width:52ch;margin:26px 0 0}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#fff;color:var(--black)}
+.btn.line{border:1px solid #4A4747;color:#fff}
+.btn.line:hover{border-color:#fff}
+.hero svg{width:100%;height:auto}
+.trail{stroke-dasharray:14 900;animation:fly 6s linear infinite}
+.trail.b{animation-delay:-3s}
+@keyframes fly{from{stroke-dashoffset:914}to{stroke-dashoffset:0}}
+.hero .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;margin-top:clamp(48px,6vw,88px);border-top:1px solid #2A2727}
+.strip div{padding:22px 24px 0 0;color:#9C9998;font-size:15px}
+.strip div+div{padding-left:24px;border-left:1px solid #2A2727}
+.strip b{display:block;color:#fff;font-family:Sora,Inter,sans-serif;font-weight:400;font-size:clamp(17px,1.6vw,21px);margin-bottom:8px;letter-spacing:-.01em;line-height:1.3}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:520px;margin:0 auto}}
+@media(max-width:980px){.hero .strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.hero .strip div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:640px){.hero .strip{grid-template-columns:1fr}.strip div+div{padding-left:0;border-left:0;border-top:1px solid #2A2727;margin-top:18px}}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.head p{margin:0;color:var(--grey);font-size:18px;max-width:54ch}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--grey);font-size:15px;margin-bottom:18px}
+.kicker i{width:26px;height:2px;background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%)}
+@media(max-width:800px){.head{grid-template-columns:1fr}}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.svc article{background:#fff;padding:clamp(26px,3vw,38px);transition:background .25s}
+.svc article:hover{background:#FBFAFA}
+.svc svg{margin-bottom:22px}
+.svc p{color:var(--grey);margin:12px 0 0;font-size:16px}
+.svc ul{margin:14px 0 0;padding-left:18px;color:var(--grey);font-size:15.5px;line-height:1.55}.svc li{margin-bottom:6px}.svc li::marker{color:#B5B2B0}
+.svc article.ask{background:var(--soft);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.svc article.ask a{align-self:flex-start;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:3px}
+
+.custom{background:var(--black);color:#fff}
+.custom .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.custom h2{margin-bottom:22px}
+.custom p{color:#B9B6B4;font-size:18px;max-width:52ch}
+.custom .kicker{color:#9C9998}
+.custom ul{list-style:none;margin:0;padding:0;border-top:1px solid #2F2C2C}
+.custom li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:18px 0;border-bottom:1px solid #2F2C2C}
+.custom li b{font-family:Sora,Inter,sans-serif;font-weight:400;font-size:18px}
+.custom li span{color:#9C9998;font-size:15.5px}
+@media(max-width:860px){.custom .wrap{grid-template-columns:1fr}.custom li{grid-template-columns:1fr;gap:4px}}
+.space .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.space h2{margin-bottom:22px}
+.space p{color:var(--grey);font-size:18px;max-width:52ch}
+.space ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.space li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.space li b{font-family:Sora,Inter,sans-serif;font-weight:400;font-size:18px}
+.space li span{color:var(--grey);font-size:15.5px}
+@media(max-width:860px){.space .wrap{grid-template-columns:1fr}.space li{grid-template-columns:1fr;gap:4px}}
+.apps{background:var(--soft)}
+.apps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.apps li{background:#fff;border-radius:16px;padding:28px 26px 26px;border:1px solid var(--rule)}
+.apps li svg{margin-bottom:40px}
+.apps li p{color:var(--grey);font-size:15.5px;margin:10px 0 0}
+@media(max-width:760px){.apps ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.apps ul{grid-template-columns:1fr}}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--red) 0 50%,var(--blue) 50% 100%)}
+.flow div{position:relative;padding:44px 28px 0 0}
+.flow div::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.flow p{color:var(--grey);font-size:16px;margin:10px 0 0}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr;row-gap:36px}.flow::before{display:none}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+
+.contact{background:var(--black);color:#fff;position:relative;overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;position:relative}
+.contact p{color:#B9B6B4;font-size:18px;max-width:46ch;margin:22px 0 0}
+.contact .wrap{align-items:start}
+#cf{display:grid;gap:16px;background:rgba(255,255,255,.03);border:1px solid #2F2C2C;border-radius:18px;padding:clamp(22px,3vw,34px)}
+#cf .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:520px){#cf .two{grid-template-columns:1fr}}
+#cf label{display:grid;gap:6px;font-size:14px;color:#B9B6B4}
+#cf input,#cf select,#cf textarea{font:16px/1.4 Inter,system-ui,sans-serif;color:#fff;background:#141111;border:1px solid #3A3636;border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
+#cf textarea{resize:vertical}
+#cf select option{color:#141414}
+#cf input:focus,#cf select:focus,#cf textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(76,149,208,.25)}
+#cf .hp{display:none}
+#cf .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}
+#cf button{border:0;cursor:pointer;font-family:inherit}
+#cf button[disabled]{opacity:.6;cursor:wait}
+#f-status{margin:0;font-size:15px;color:#B9B6B4}
+#f-status.ok{color:#8FD3A8}#f-status.err{color:#FF8FA3}
+.contact .lines{display:grid;gap:14px}
+.contact .lines a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;border:1px solid #2F2C2C;border-radius:16px;text-decoration:none;transition:border-color .2s,background .2s}
+.contact .lines a:hover{border-color:var(--red);background:#141111}
+.contact .lines span{color:#9C9998;font-size:14px}
+.contact .lines strong{font-family:Sora,Inter,sans-serif;font-weight:400;font-size:clamp(18px,2vw,24px);overflow-wrap:anywhere}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none}
+@media(max-width:800px){.contact .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--black);color:#7D7A79;font-size:14px;border-top:1px solid #221F1F}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer.band{padding-block:26px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trail{animation:none;stroke-dasharray:none;opacity:0}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Vyomatics home"><img src="vyomatics-logo.png" alt="Vyomatics" width="51" height="46"></a>
+    <nav aria-label="Main">
+      <a href="#services">Capabilities</a>
+      <a href="#custom">Custom UAS</a>
+      <a href="#space">Spacecraft</a>
+      <a href="#applications">Industries</a>
+      <a href="#approach">Process</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="glow" style="background:var(--red);left:-200px;top:-180px"></div>
+  <div class="glow" style="background:var(--blue);right:-220px;bottom:-200px"></div>
+  <div class="wrap">
+    <div>
+      <h1>Flight dynamics and control <b>for aircraft and spacecraft</b></h1>
+      <p class="lede">Vyomatics LLC provides engineering services in flight dynamics, control, guidance and simulation for unmanned aircraft and spacecraft, and designs and builds custom UAS for commercial, government and defense applications.</p>
+      <div class="actions">
+        <a class="btn red" href="#contact">Request a consultation <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn line" href="#services">View capabilities</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 520 460" aria-hidden="true">
+      <defs>
+        <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ED174C" stop-opacity=".15"/><stop offset="1" stop-color="#ED174C"/></linearGradient>
+        <linearGradient id="gb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C95D0" stop-opacity=".15"/><stop offset="1" stop-color="#4C95D0"/></linearGradient>
+      </defs>
+      <ellipse cx="260" cy="250" rx="236" ry="92" fill="none" stroke="#5A5858" stroke-width="1.2" transform="rotate(-18 260 250)"/>
+      <ellipse cx="260" cy="250" rx="180" ry="66" fill="none" stroke="#2E2B2B" stroke-width="1" transform="rotate(-18 260 250)"/>
+      <path d="M30 40 C90 60 150 120 196 220 C220 272 240 340 260 410" fill="none" stroke="url(#gr)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M490 40 C430 60 370 120 324 220 C300 272 280 340 260 410" fill="none" stroke="url(#gb)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M80 30 C130 60 180 130 214 230 C232 284 248 350 260 410" fill="none" stroke="#ED174C" stroke-opacity=".28" stroke-width="1.2"/>
+      <path d="M440 30 C390 60 340 130 306 230 C288 284 272 350 260 410" fill="none" stroke="#4C95D0" stroke-opacity=".28" stroke-width="1.2"/>
+      <path class="trail" d="M30 40 C90 60 150 120 196 220 C220 272 240 340 260 410" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path class="trail b" d="M490 40 C430 60 370 120 324 220 C300 272 280 340 260 410" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="260" cy="410" r="6" fill="#fff"/>
+      <circle cx="260" cy="410" r="16" fill="none" stroke="#fff" stroke-opacity=".35"/>
+      <g fill="#5A5858"><circle cx="196" cy="220" r="3.5"/><circle cx="324" cy="220" r="3.5"/><circle cx="30" cy="40" r="3.5"/><circle cx="490" cy="40" r="3.5"/></g>
+    </svg>
+  </div>
+  <div class="wrap strip">
+    <div><b>Modeling and simulation</b>6DOF aircraft models, orbit and attitude dynamics, Monte Carlo analysis</div>
+    <div><b>Control law design</b>Flight control and spacecraft ADCS with classical, optimal and robust methods</div>
+    <div><b>Guidance and navigation</b>Trajectory and maneuver design, orbit and attitude determination, Kalman filtering</div>
+    <div><b>Flight software integration</b>Autopilot and onboard GNC software for aircraft and spacecraft, with SIL and HIL testing</div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><i></i>Capabilities</div><h2>Engineering services</h2></div>
+      <p>Engagements are structured as fixed-price work packages, each with a defined technical scope, required client inputs, deliverables and acceptance criteria. Packages may be contracted individually or in sequence.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band custom" id="custom">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><i></i>Custom UAS</div>
+      <h2>Mission-specific aircraft, designed and built</h2>
+      <p>Where an off-the-shelf platform does not meet the mission, Vyomatics develops custom multirotor and fixed-wing UAS. Each aircraft is designed with its flight dynamics model and control system from the start, so the platform, the simulation and the autopilot are developed as one system.</p>
+    </div>
+    <ul id="cust"></ul>
+  </div>
+</section>
+
+<section class="band space" id="space">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><i></i>Spacecraft</div>
+      <h2>Spacecraft guidance, navigation and control</h2>
+      <p>The same modeling, estimation and control discipline applies to spacecraft. Vyomatics develops orbit and attitude dynamics models, determination and control algorithms, and simulation for verifying spacecraft GNC performance.</p>
+    </div>
+    <ul id="spc"></ul>
+  </div>
+</section>
+
+<section class="band apps" id="applications">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><i></i>Markets</div><h2>Industries served</h2></div>
+      <p>Vyomatics supports developers and operators of aerospace platforms whose missions place demanding requirements on performance, disturbance rejection and tracking accuracy.</p>
+    </div>
+    <ul id="apps"></ul>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker"><i></i>Engagement process</div><h2>How projects are delivered</h2></div>
+      <p>Each work package is verified against agreed test cases and numerical tolerances. Deliverables are provided as source code, in MATLAB/Simulink, Python, Rust or C++, so that every reported result can be reproduced by the client.</p>
+    </div>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="glow" style="background:var(--blue);left:-240px;bottom:-260px"></div>
+  <div class="glow" style="background:var(--red);right:-260px;top:-260px"></div>
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p>To discuss a project, please complete the form with a brief description of the aircraft, its mission and the technical objectives. Vyomatics will respond with a proposed scope and work plan.</p>
+    </div>
+    <form id="cf" novalidate>
+      <div class="two">
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-org">Organization<input id="f-org" name="organization" autocomplete="organization"></label>
+      </div>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-topic">Area of interest<select id="f-topic" name="topic">
+        <option>Dynamics modeling and simulation</option>
+        <option>Control system design</option>
+        <option>Guidance, navigation and estimation</option>
+        <option>Flight software integration and testing</option>
+        <option>Spacecraft GNC and ADCS</option>
+        <option>Autonomy and perception</option>
+        <option>Custom UAS design and build</option>
+        <option>Other</option>
+      </select></label>
+      <label for="f-msg">Project description<textarea id="f-msg" name="message" rows="5" required placeholder="Aircraft type, mission and technical objectives"></textarea></label>
+      <input type="checkbox" name="botcheck" id="f-bot" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="send"><button type="submit" class="btn red" id="f-send">Send inquiry <span aria-hidden="true">&rarr;</span></button><p id="f-status" role="status"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Vyomatics LLC. All rights reserved.</span>
+    <span>Flight dynamics &middot; Control &middot; Simulation</span>
+  </div>
+</footer>
+
+<script>
+{
+const ico=(d,c)=>`<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const R='#ED174C',B='#4C95D0',K='#141414';
+const svc=[
+ ['Dynamics modeling and simulation',['Nonlinear 6DOF aircraft models with aerodynamics and propulsion','Orbit propagation with gravity, drag and solar pressure perturbations','Spacecraft attitude dynamics with flexible modes and propellant slosh','Sensor, actuator, atmosphere and space environment models','Trim, linearization, stability analysis and model validation'],ico('<ellipse cx="20" cy="20" rx="16" ry="6" stroke="#5A5858"/><path d="M20 4v32M4 20h32" stroke="'+K+'"/><circle cx="20" cy="20" r="3" fill="'+R+'" stroke="none"/>',K)],
+ ['Control system design',['Aircraft flight control: PID, LQR, MPC and dynamic inversion','Spacecraft attitude control with reaction wheels, magnetorquers and thrusters','Pointing, slew maneuvers and momentum management','Gain scheduling, control allocation and robust control','Stability margins, Monte Carlo verification and requirements traceability'],ico('<path d="M4 28c6 0 6-16 12-16s6 16 12 16 6-8 8-8" stroke="'+B+'"/><path d="M4 20h32" stroke="#5A5858" stroke-dasharray="2 3"/>',K)],
+ ['Guidance, navigation and estimation',['Trajectory generation, waypoint guidance and path following','Orbit transfer and station-keeping maneuver design','Attitude determination with star trackers, gyroscopes and sun sensors','GNSS, inertial and air data fusion','Extended and unscented Kalman filtering, orbit determination'],ico('<path d="M6 32C14 30 16 16 22 14s8-6 12-8" stroke="'+K+'" stroke-dasharray="3 3"/><circle cx="6" cy="32" r="3" stroke="'+B+'"/><circle cx="34" cy="6" r="3" stroke="'+R+'"/>',K)],
+ ['Flight software integration and testing',['Autopilot integration on open-source and custom platforms','Onboard GNC and ADCS algorithm implementation','Embedded code generation for flight computers','Mode logic, fault detection, isolation and recovery','Software- and hardware-in-the-loop testing with sensor and actuator emulation'],ico('<rect x="10" y="10" width="20" height="20" rx="4" stroke="'+K+'"/><path d="M15 4v6M25 4v6M15 30v6M25 30v6M4 15h6M4 25h6M30 15h6M30 25h6" stroke="#5A5858"/><circle cx="20" cy="20" r="3" fill="'+B+'" stroke="none"/>',K)],
+ ['Autonomy and perception',['Camera and LiDAR perception in simulation','Autonomous mission planning and replanning','Navigation with degraded GNSS','Relative navigation for rendezvous and proximity operations','Scenario-based evaluation with human oversight'],ico('<path d="M3 20s6-10 17-10 17 10 17 10-6 10-17 10S3 20 3 20z" stroke="'+K+'"/><circle cx="20" cy="20" r="4.5" stroke="'+R+'"/>',K)],
+ ['Deliverables',['MATLAB/Simulink models, or Python, Rust and C++ libraries','Documented interfaces, scenarios and test suites','Parameter sets and lookup tables with documented assumptions','Verification report and model guide','Technical walkthrough for the client team'],ico('<path d="M10 4h14l6 6v26H10z" stroke="'+K+'"/><path d="M24 4v6h6M15 20h10M15 26h10" stroke="#5A5858"/><circle cx="15" cy="14" r="1.6" fill="'+R+'" stroke="none"/>',K)]
+];
+document.getElementById('svc').innerHTML=svc.map(([t,l,i])=>`<article>${i}<h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const cust=[
+ ['Requirements and sizing','Mission analysis, payload and endurance requirements, configuration selection and sizing'],
+ ['Airframe and propulsion','Airframe design, motor, propeller and battery selection, mass and balance'],
+ ['Avionics and autopilot','Flight computer, sensor and radio integration, autopilot configuration'],
+ ['Model and control','6DOF model of the aircraft as built, control law design and tuning'],
+ ['Build and ground test','Prototype fabrication and assembly, bench and hardware-in-the-loop testing']
+];
+document.getElementById('cust').innerHTML=cust.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+const spc=[
+ ['Orbital mechanics','Orbit propagation with perturbations, trajectory and maneuver design'],
+ ['Attitude dynamics','Rigid and flexible body models with reaction wheels, magnetorquers and thrusters'],
+ ['Attitude determination','Star tracker, gyroscope and sun sensor fusion with Kalman filtering'],
+ ['Attitude and orbit control','Pointing control, slew maneuvers and momentum management'],
+ ['GNC simulation','High-fidelity simulation and Monte Carlo performance analysis']
+];
+document.getElementById('spc').innerHTML=spc.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+const apps=[
+ ['Defense and government','Platform development, modeling, simulation and flight control for government and defense UAS programs.',B],
+ ['Space systems','Attitude and orbit control, estimation and simulation for spacecraft missions.',R],
+ ['Precision agriculture','Spraying and spreading platforms with varying payload mass, low-altitude terrain following and swath tracking.',R],
+ ['Infrastructure inspection','Close-proximity operations requiring precise position holding and wind disturbance rejection near structures.',B],
+ ['Wildland fire support','Operations in turbulent air with changing payload mass and demanding handling requirements.',R],
+ ['Environmental monitoring and reforestation','Long-endurance survey and seeding missions with coverage path planning and efficient guidance.',B]
+];
+document.getElementById('apps').innerHTML=apps.map(([t,d],i,_,c=i%2?B:R)=>`<li><svg width="44" height="8" viewBox="0 0 44 8" aria-hidden="true"><rect width="44" height="2" y="3" fill="#E4E3E1"/><rect width="18" height="2" y="3" fill="${c}"/></svg><h3>${t}</h3><p>${d}</p></li>`).join('');
+const flow=[
+ ['Technical scoping','Review of the aircraft, operating conditions, available data and project objectives.'],
+ ['Statement of work','Agreed scope, client inputs, deliverables, acceptance criteria, schedule and fixed fee.'],
+ ['Development and verification','Engineering work verified against agreed test cases and numerical tolerances.'],
+ ['Delivery and transfer','Hand-over of models, software libraries and documentation, with a technical walkthrough.']
+];
+document.getElementById('flow').innerHTML=flow.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+const KEY='1ba0c155-6a6c-4999-b8e7-6b9124bd9b1b'; // Web3Forms access key (public by design)
+const f=document.getElementById('cf'),st=document.getElementById('f-status'),bt=document.getElementById('f-send');
+f.addEventListener('submit',async e=>{
+ e.preventDefault();st.className='';
+ if(!f.checkValidity()){st.className='err';st.textContent='Please enter your name, a valid email and a project description.';f.reportValidity();return}
+ if(!KEY){st.className='err';st.textContent='The form is not connected yet.';return}
+ const d=Object.fromEntries(new FormData(f));
+ d.access_key=KEY;d.subject='Vyomatics inquiry: '+d.topic;d.from_name='vyomatics.com';d.replyto=d.email;
+ bt.disabled=true;st.textContent='Sending…';
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json();
+  if(r.ok&&j.success){st.className='ok';st.textContent='Thank you. Your inquiry has been sent.';f.reset()}
+  else throw new Error(j.message||'Error');
+ }catch(err){st.className='err';st.textContent='The message could not be sent. Please try again later.'}
+ bt.disabled=false;
+});
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c8467d95d3c746f496932ab792a75f70"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
